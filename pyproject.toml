@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools"]
+
+[project]
+name = "iaso-core"
+version = "0.1.0"
+description = "IASO core functionalities"
+readme = "README.md"
+requires-python = "~=3.9.0"
+classifiers = [
+    "Framework :: Django",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+]
+dependencies = [
+    "django~=4.2",
+]
+license-files = ["LICENSE"]
+
+[project.urls]
+Repository = 'https://github.com/BLSQ/iaso-core'
+Issues = "https://github.com/me/BLSQ/iaso-core/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pre-commit",
+    "ruff"
+]
+test = [
+    "tox"
+]
+
+[tool.ruff]
+exclude = [
+    ".git",
+    ".venv",
+    "node_modules"
+]
+indent-width = 4
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.format]
+indent-style = "space"
+line-ending = "auto"
+quote-style = "double"
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+lines-after-imports = 2
+lines-between-types = 1
+
+[tool.coverage.run]
+omit = [
+    "*/tests/*",
+    "*/migrations/*",
+]
+
+[tool.setuptools.packages.find]
+include = ["iaso_core*"]
